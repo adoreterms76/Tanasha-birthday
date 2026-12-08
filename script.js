@@ -7,11 +7,15 @@ const countdownElement = document.getElementById("countdown");
 const countdownScreen = document.getElementById("countdown-screen");
 const birthdayScreen = document.getElementById("birthday-screen");
 const messagesScreen = document.getElementById("messages-screen");
+const galleryScreen = document.getElementById("gallery-screen");
 
 const exploreButton = document.getElementById("explore-button");
 const notificationArea = document.getElementById("notification-area");
+const continueButton = document.getElementById("continue-button");
 
-// Start countdown automatically
+
+// AUTOMATIC COUNTDOWN
+
 const countdownTimer = setInterval(() => {
     count--;
 
@@ -35,6 +39,9 @@ const birthdayMessages = [
     "You deserve every beautiful thing coming your way."
 ];
 
+
+// OPEN NOTIFICATIONS
+
 exploreButton.addEventListener("click", () => {
 
     birthdayScreen.classList.add("hidden");
@@ -47,7 +54,6 @@ exploreButton.addEventListener("click", () => {
             const notification = document.createElement("div");
 
             notification.classList.add("notification");
-
             notification.classList.add(
                 index % 2 === 0 ? "left" : "right"
             );
@@ -58,6 +64,26 @@ exploreButton.addEventListener("click", () => {
 
         }, index * 1400);
 
+    });
+
+    // Show the next button after all notifications
+    setTimeout(() => {
+        continueButton.classList.remove("hidden");
+    }, birthdayMessages.length * 1400);
+
+});
+
+
+// OPEN PHOTO GALLERY
+
+continueButton.addEventListener("click", () => {
+
+    messagesScreen.classList.add("hidden");
+    galleryScreen.classList.remove("hidden");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
     });
 
 });
