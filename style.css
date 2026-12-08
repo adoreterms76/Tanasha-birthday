@@ -140,3 +140,96 @@ button:hover {
         padding: 14px 24px;
     }
 }
+
+
+/* BIRTHDAY NOTIFICATIONS */
+
+#messages-screen {
+    background: linear-gradient(
+        135deg,
+        #F7F1E9,
+        #F0DFDF,
+        #E8E0EF
+    );
+    gap: 20px;
+    overflow: hidden;
+}
+
+#messages-screen h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 7vw, 55px);
+    font-weight: 500;
+    color: #762D43;
+    margin-bottom: 15px;
+}
+
+#notification-area {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.notification {
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(118, 45, 67, 0.12);
+    border-radius: 16px;
+    padding: 22px 25px;
+    box-shadow: 0 8px 25px rgba(61, 41, 48, 0.06);
+    color: #5B4148;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: left;
+    opacity: 0;
+}
+
+.notification.left {
+    align-self: flex-start;
+    animation: slideFromLeft 0.8s ease forwards;
+}
+
+.notification.right {
+    align-self: flex-end;
+    animation: slideFromRight 0.8s ease forwards;
+}
+
+#continue-button {
+    margin-top: 15px;
+}
+
+@keyframes slideFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 600px) {
+    #notification-area {
+        max-width: 100%;
+    }
+
+    .notification {
+        max-width: 90%;
+        padding: 18px;
+        font-size: 13px;
+    }
+}
