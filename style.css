@@ -1,0 +1,142 @@
+
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #F7F1E9;
+    color: #3D2930;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.screen {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* COUNTDOWN */
+
+#countdown-screen {
+    background: #F7F1E9;
+}
+
+.eyebrow {
+    color: #8B5262;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+#countdown {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(90px, 20vw, 150px);
+    color: #762D43;
+    animation: fadeIn 1s ease;
+}
+
+.countdown-message {
+    font-size: 14px;
+    color: #806D70;
+    letter-spacing: 1px;
+    margin-top: 20px;
+}
+
+/* BIRTHDAY REVEAL */
+
+#birthday-screen {
+    background: linear-gradient(
+        135deg,
+        #F7F1E9,
+        #F0DFDF,
+        #E8E0EF
+    );
+    animation: fadeIn 1.5s ease;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 9vw, 85px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: #3D2930;
+}
+
+h1 span {
+    color: #762D43;
+    font-style: italic;
+}
+
+.intro {
+    max-width: 460px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #806D70;
+    margin: 25px 0 35px;
+}
+
+button {
+    background: #762D43;
+    color: white;
+    border: none;
+    padding: 16px 30px;
+    border-radius: 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: #542031;
+    transform: translateY(-3px);
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .intro {
+        font-size: 14px;
+        padding: 0 10px;
+    }
+
+    button {
+        padding: 14px 24px;
+    }
+}
