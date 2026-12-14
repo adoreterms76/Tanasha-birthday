@@ -1,30 +1,232 @@
-    </div>
 
-</section>
+<!DOCTYPE html>
+<html lang="en">
 
-<!-- PERSONAL LETTER -->
-<section id="letter-screen" class="screen hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <p class="eyebrow">A LITTLE SOMETHING FROM ME</p>
+    <title>Happy Birthday Tanasha ❤️</title>
 
-    <h2>A letter for you, Tanasha ♡</h2>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <div id="envelope" class="envelope">
-        <div class="envelope-heart">♡</div>
-        <p>Open when you're ready</p>
-        <button id="open-letter-button" class="main-button">
-            OPEN YOUR LETTER
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- 1. COUNTDOWN SCREEN -->
+
+    <section id="countdown-screen" class="screen">
+
+        <p class="eyebrow">A SPECIAL DAY IS HERE</p>
+
+        <div id="countdown">5</div>
+
+        <p class="countdown-message">
+            Something beautiful is waiting for you...
+        </p>
+
+    </section>
+
+
+    <!-- 2. BIRTHDAY SCREEN -->
+
+    <section id="birthday-screen" class="screen hidden">
+
+        <p class="eyebrow">TODAY IS ALL ABOUT YOU</p>
+
+        <h1>
+            Happy Birthday,<br>
+            <span>Tanasha!</span>
+        </h1>
+
+        <p class="intro">
+            A day to celebrate you, your beautiful existence
+            and all the wonderful things that make you who you are.
+            Today, you deserve to feel extra special. ❤️
+        </p>
+
+        <button id="explore-button">
+            A Little Something For You →
         </button>
-    </div>
 
-    <div id="letter-content" class="letter-paper hidden">
-        <!-- Your letter will go here -->
-    </div>
+    </section>
 
-</section>
 
-</main>
+    <!-- 3. BIRTHDAY NOTIFICATIONS -->
 
-<script src="script.js"></script>
+    <section id="messages-screen" class="screen hidden">
+
+        <p class="eyebrow">JUST A FEW REMINDERS</p>
+
+        <h2>In Case You Forget... ❤️</h2>
+
+        <div id="notification-area"></div>
+
+        <button id="continue-button" class="hidden">
+            Let's Take A Look →
+        </button>
+
+    </section>
+
+
+    <!-- 4. PHOTO GALLERY -->
+
+    <section id="gallery-screen" class="screen hidden">
+
+        <p class="eyebrow">A LITTLE CELEBRATION OF YOU</p>
+
+        <h2>A Beautiful Soul, Inside and Out.</h2>
+
+        <p class="gallery-intro">
+            Because someone as special as you deserves to be celebrated.
+        </p>
+
+        <div class="gallery-container">
+
+            <!-- PHOTO 1 -->
+
+            <div class="gallery-item">
+
+                <img src="images/photo1.jpg" alt="Tanasha">
+
+                <div class="love-note">
+
+                    <span>01 — SIMPLY YOU</span>
+
+                    <h3>Beautiful in your own way.</h3>
+
+                    <p>
+                        There is something special about being yourself.
+                        Never lose the things that make you uniquely you.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PHOTO 2 -->
+
+            <div class="gallery-item reverse">
+
+                <img src="images/photo2.jpg" alt="Tanasha">
+
+                <div class="love-note">
+
+                    <span>02 — KEEP SHINING</span>
+
+                    <h3>Never dim your light.</h3>
+
+                    <p>
+                        May you always find reasons to smile,
+                        laugh freely and enjoy every little moment.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PHOTO 3 -->
+
+            <div class="gallery-item">
+
+                <img src="images/photo3.jpg" alt="Tanasha">
+
+                <div class="love-note">
+
+                    <span>03 — YOUR JOURNEY</span>
+
+                    <h3>So much more awaits you.</h3>
+
+                    <p>
+                        Here's to new beginnings, beautiful memories
+                        and all the amazing experiences still ahead.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button id="letter-button">
+            A Letter For You ♡
+        </button>
+
+    </section>
+
+
+    <!-- 5. BIRTHDAY POEM -->
+
+    <section id="letter-screen" class="screen hidden">
+
+        <p class="eyebrow">WRITTEN ESPECIALLY FOR YOU</p>
+
+        <h2>A Poem For Tanasha ♡</h2>
+
+        <p class="poem-intro">
+            I made this one especially for you.
+            I hope these words make you smile. ❤️
+        </p>
+
+        <div id="letter-content" class="letter-paper">
+
+            <h3>To You, Tanasha ♡</h3>
+
+            <p>
+                Some souls are born with a little extra light,<br>
+                A warmth that makes the world feel right.<br>
+                And though words may never fully explain,<br>
+                How beautiful it is to have you remain.
+            </p>
+
+            <p>
+                May your days be painted with golden skies,<br>
+                May happiness live within your eyes.<br>
+                May every dream you've tucked away,<br>
+                Find its way to you someday.
+            </p>
+
+            <p>
+                May you grow through every season,<br>
+                Find beauty in every little reason.<br>
+                May life surprise you in the sweetest ways,<br>
+                And give you countless beautiful days.
+            </p>
+
+            <p>
+                Here's to the girl who deserves to shine,<br>
+                To endless laughter and moments divine.<br>
+                To all the beautiful things yet to come,<br>
+                And a life filled with love, second to none.
+            </p>
+
+            <p>
+                So on this day, I hope you see,<br>
+                Just how special you will always be.<br>
+                May this new chapter be your favourite yet,<br>
+                Filled with memories you'll never forget.
+            </p>
+
+            <p>
+                <strong>Happy Birthday, BESTIE. ❤️</strong>
+            </p>
+
+        </div>
+
+    </section>
+
 </body>
 </html>
+    
