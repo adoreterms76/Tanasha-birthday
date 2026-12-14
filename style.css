@@ -1,5 +1,5 @@
 
-/* GENERAL STYLING */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
 
 * {
     margin: 0;
@@ -8,11 +8,14 @@
 }
 
 body {
-    background-color: #F7F1E9;
+    background: #F7F1E9;
     color: #3D2930;
     font-family: 'DM Sans', sans-serif;
-    min-height: 100vh;
     overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
 }
 
 .screen {
@@ -23,11 +26,15 @@ body {
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 30px 20px;
+    padding: 40px 20px;
 }
 
-.hidden {
-    display: none;
+.eyebrow {
+    color: #8B5262;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
 }
 
 /* COUNTDOWN */
@@ -36,82 +43,105 @@ body {
     background: #F7F1E9;
 }
 
-.eyebrow {
-    color: #8B5262;
-    font-size: 11px;
-    letter-spacing: 4px;
-    margin-bottom: 30px;
-    font-weight: 600;
+#countdown-screen h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 400;
+    margin-bottom: 15px;
 }
 
 #countdown {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(90px, 20vw, 150px);
+    font-size: 100px;
     color: #762D43;
-    animation: fadeIn 1s ease;
+    margin: 20px 0;
 }
 
-.countdown-message {
-    font-size: 14px;
-    color: #806D70;
-    letter-spacing: 1px;
-    margin-top: 20px;
+#countdown-screen p {
+    font-size: 15px;
+    color: #806B70;
 }
 
-/* BIRTHDAY REVEAL */
+/* BIRTHDAY SCREEN */
 
 #birthday-screen {
-    background: linear-gradient(
-        135deg,
-        #F7F1E9,
-        #F0DFDF,
-        #E8E0EF
-    );
-    animation: fadeIn 1.5s ease;
+    background: linear-gradient(135deg, #F7E8E7, #F7F1E9, #EDE6F1);
 }
 
-h1 {
+#birthday-screen h1 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(45px, 9vw, 85px);
-    font-weight: 500;
-    line-height: 1.2;
-    color: #3D2930;
-}
-
-h1 span {
+    font-size: clamp(40px, 7vw, 75px);
     color: #762D43;
-    font-style: italic;
+    margin-bottom: 20px;
 }
 
-.intro {
-    max-width: 460px;
-    font-size: 15px;
-    line-height: 1.9;
-    color: #806D70;
-    margin: 25px 0 35px;
+#birthday-screen p {
+    max-width: 500px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #725C62;
+    margin-bottom: 30px;
 }
+
+/* BUTTONS */
 
 button {
+    border: none;
     background: #762D43;
     color: white;
-    border: none;
-    padding: 16px 30px;
+    padding: 14px 30px;
     border-radius: 30px;
     font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    letter-spacing: 1px;
+    font-size: 14px;
     cursor: pointer;
     transition: 0.3s ease;
 }
 
 button:hover {
-    background: #542031;
+    background: #572031;
     transform: translateY(-3px);
 }
 
-/* ANIMATIONS */
+/* MESSAGES */
 
-@keyframes fadeIn {
+#messages-screen {
+    background: linear-gradient(135deg, #F7E8E7, #F7F1E9);
+    padding: 50px 20px;
+}
+
+#notification-area {
+    width: 100%;
+    max-width: 550px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.notification {
+    background: white;
+    padding: 18px 22px;
+    border-radius: 15px;
+    max-width: 80%;
+    font-size: 15px;
+    line-height: 1.6;
+    box-shadow: 0 5px 20px rgba(61, 41, 48, 0.07);
+    animation: slideIn 0.5s ease;
+}
+
+.notification.left {
+    align-self: flex-start;
+    text-align: left;
+    border-bottom-left-radius: 3px;
+}
+
+.notification.right {
+    align-self: flex-end;
+    text-align: right;
+    border-bottom-right-radius: 3px;
+}
+
+@keyframes slideIn {
     from {
         opacity: 0;
         transform: translateY(15px);
@@ -123,140 +153,24 @@ button:hover {
     }
 }
 
-/* MOBILE RESPONSIVENESS */
-
-@media (max-width: 600px) {
-    .eyebrow {
-        font-size: 9px;
-        letter-spacing: 3px;
-    }
-
-    .intro {
-        font-size: 14px;
-        padding: 0 10px;
-    }
-
-    button {
-        padding: 14px 24px;
-    }
-}
-
-
-/* BIRTHDAY NOTIFICATIONS */
-
-#messages-screen {
-    background: linear-gradient(
-        135deg,
-        #F7F1E9,
-        #F0DFDF,
-        #E8E0EF
-    );
-    gap: 20px;
-    overflow: hidden;
-}
-
-#messages-screen h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(35px, 7vw, 55px);
-    font-weight: 500;
-    color: #762D43;
-    margin-bottom: 15px;
-}
-
-#notification-area {
-    width: 100%;
-    max-width: 520px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-
-.notification {
-    background: rgba(255, 255, 255, 0.75);
-    border: 1px solid rgba(118, 45, 67, 0.12);
-    border-radius: 16px;
-    padding: 22px 25px;
-    box-shadow: 0 8px 25px rgba(61, 41, 48, 0.06);
-    color: #5B4148;
-    font-size: 14px;
-    line-height: 1.8;
-    text-align: left;
-    opacity: 0;
-}
-
-.notification.left {
-    align-self: flex-start;
-    animation: slideFromLeft 0.8s ease forwards;
-}
-
-.notification.right {
-    align-self: flex-end;
-    animation: slideFromRight 0.8s ease forwards;
-}
-
-#continue-button {
-    margin-top: 15px;
-}
-
-@keyframes slideFromLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-60px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes slideFromRight {
-    from {
-        opacity: 0;
-        transform: translateX(60px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@media (max-width: 600px) {
-    #notification-area {
-        max-width: 100%;
-    }
-
-    .notification {
-        max-width: 90%;
-        padding: 18px;
-        font-size: 13px;
-    }
-}
-
-
-/* TANASHA'S PHOTO GALLERY */
+/* GALLERY */
 
 #gallery-screen {
-    background-color: #F7F1E9;
-    padding: 90px 7%;
-    gap: 15px;
+    background: #F7F1E9;
+    padding: 65px 7%;
 }
 
-#gallery-screen h2 {
+#gallery-screen h1 {
     font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 55px);
     color: #762D43;
-    font-size: clamp(35px, 6vw, 58px);
-    font-weight: 500;
-    text-align: center;
-    max-width: 700px;
+    margin-bottom: 12px;
 }
 
-.gallery-intro {
-    color: #806D70;
-    font-size: 14px;
-    margin-bottom: 45px;
-    text-align: center;
+#gallery-screen > p {
+    color: #806B70;
+    margin-bottom: 40px;
+    line-height: 1.7;
 }
 
 .gallery-container {
@@ -264,24 +178,20 @@ button:hover {
     max-width: 1050px;
     display: flex;
     flex-direction: column;
-    gap: 75px;
+    gap: 35px;
 }
 
 .gallery-item {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 55px;
+    gap: 30px;
     text-align: left;
-}
-
-.gallery-item.reverse img {
-    order: 2;
 }
 
 .gallery-item img {
     width: 100%;
-    height: 430px;
+    height: 350px;
     object-fit: cover;
     border-radius: 5px;
     box-shadow: 0 15px 35px rgba(61, 41, 48, 0.10);
@@ -293,155 +203,128 @@ button:hover {
 }
 
 .love-note {
-    padding: 20px 10px;
-}
-
-.love-note span {
-    color: #A16C7B;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 3px;
-}
-
-.love-note h3 {
     font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    line-height: 1.7;
     color: #762D43;
-    font-size: clamp(25px, 3vw, 36px);
-    font-weight: 500;
-    line-height: 1.3;
-    margin: 18px 0;
-}
-
-.love-note p {
-    color: #705D61;
-    font-size: 14px;
-    line-height: 2;
 }
 
 #letter-button {
-    margin-top: 65px;
+    margin-top: 45px;
 }
 
-/* MOBILE GALLERY */
-
-@media (max-width: 700px) {
-
-    #gallery-screen {
-        padding: 70px 22px;
-    }
-
-    .gallery-container {
-        gap: 55px;
-    }
-
-    .gallery-item {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .gallery-item.reverse img {
-        order: 0;
-    }
-
-    .gallery-item img {
-        height: 380px;
-    }
-
-    .love-note {
-        padding: 12px 5px;
-    }
-
-    .love-note h3 {
-        font-size: 28px;
-    }
-
-    .love-note p {
-        font-size: 14px;
-    }
-}
-
-
-
-/* PERSONAL LETTER SECTION */
+/* POEM SCREEN */
 
 #letter-screen {
-    padding: 60px 20px;
-    text-align: center;
-    background: #f8f3ed;
+    background: linear-gradient(135deg, #F7E8E7, #F7F1E9, #EDE6F1);
+    padding: 70px 20px;
 }
 
-#letter-screen h2 {
+#letter-screen h1 {
     font-family: 'Playfair Display', serif;
-    color: #702c3b;
-    font-size: 2.2rem;
-    margin: 15px 0 35px;
-}
-
-.envelope {
-    background: #fffaf3;
-    border: 1px solid #e6d8cc;
-    border-radius: 12px;
-    padding: 55px 25px;
-    width: 100%;
-    max-width: 420px;
-    margin: 0 auto;
-    box-shadow: 0 12px 35px rgba(70, 40, 40, 0.08);
-}
-
-.envelope-heart {
-    font-size: 65px;
-    color: #8b3548;
+    font-size: clamp(35px, 5vw, 55px);
+    color: #762D43;
     margin-bottom: 15px;
 }
 
-.envelope p {
-    color: #705c57;
-    margin-bottom: 25px;
-    font-style: italic;
+.poem-intro {
+    max-width: 550px;
+    color: #806B70;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 35px;
 }
 
 .letter-paper {
-    background: #fffdf8;
-    border: 1px solid #e9dfd2;
-    border-radius: 5px;
-    padding: 45px 35px;
-    max-width: 750px;
-    margin: 30px auto;
-    text-align: left;
-    box-shadow: 0 10px 35px rgba(70, 40, 40, 0.08);
-    animation: letterReveal 1s ease;
+    width: 100%;
+    max-width: 700px;
+    background: #FFFCF8;
+    padding: 45px 50px;
+    border-radius: 8px;
+    box-shadow: 0 15px 45px rgba(61, 41, 48, 0.09);
+    text-align: center;
 }
 
 .letter-paper h3 {
     font-family: 'Playfair Display', serif;
-    color: #702c3b;
+    font-size: 28px;
+    color: #762D43;
     margin-bottom: 25px;
 }
 
 .letter-paper p {
-    font-family: 'DM Sans', sans-serif;
-    color: #554943;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
     line-height: 1.9;
-    margin-bottom: 18px;
+    color: #59464C;
+    margin-bottom: 22px;
 }
 
-@keyframes letterReveal {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.letter-paper strong {
+    display: block;
+    color: #762D43;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-top: 30px;
 }
 
-@media (max-width: 600px) {
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+    .screen {
+        padding: 35px 20px;
+    }
+
+    #countdown {
+        font-size: 80px;
+    }
+
+    #birthday-screen h1 {
+        font-size: 42px;
+    }
+
+    .notification {
+        max-width: 90%;
+    }
+
+    #gallery-screen {
+        padding: 50px 22px;
+    }
+
+    .gallery-container {
+        gap: 30px;
+    }
+
+    .gallery-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .gallery-item img {
+        height: 300px;
+    }
+
+    .love-note {
+        font-size: 19px;
+        padding: 5px 0 10px;
+    }
+
+    #letter-button {
+        margin-top: 30px;
+    }
+
     .letter-paper {
-        padding: 30px 22px;
+        padding: 30px 20px;
     }
 
-    #letter-screen h2 {
-        font-size: 1.8rem;
+    .letter-paper h3 {
+        font-size: 24px;
+    }
+
+    .letter-paper p {
+        font-size: 15px;
     }
 }
+
+
